@@ -1,6 +1,6 @@
 ---
 name: reel
-description: "Cuts a reel from an episode or clip with ffmpeg on this computer: one 20 to 75 second stretch, trimmed to the words, long pauses tightened, made upright at 1080x1920 (the whole frame over a blurred fill, or a crop on the speaker), word-by-word captions burned in, an optional hook line for the first seconds, plus review frames. Use for: cut a reel, make a reel from this, clip this moment, re-cut the reel."
+description: "Cuts a reel from an episode or clip with ffmpeg on this computer: one 20 to 75 second stretch, trimmed to the words, long pauses tightened, made upright at 1080x1920 (the whole frame over a blurred fill, or a crop on the speaker), voices levelled and the reel set to about -14 LUFS, word-by-word captions burned in on one line, the hook line for the first seconds, the cover on screen for the first half second, plus review frames. The producer's brief comes before it and its QC after. Use for: cut a reel, make a reel from this, clip this moment, re-cut the reel."
 ---
 
 # Reels
@@ -13,7 +13,13 @@ animation. Run it in the Code tab (Cowork's sandbox usually has no ffmpeg; see t
 **Scripts.** `S="<this skill's base directory>/../../scripts"`. Needs ffmpeg with libass (`doctor.mjs` checks) and,
 for captions, whisper.cpp with a model, or word times you already have. Follow the member's reels playbook,
 `studio/playbooks/reels.md` (when it's missing, the plugin's `templates/playbooks/reels.md`): its "Your changes" can
-set a shorter length, captions in capitals (`--caps`) or a crop on the member.
+set a shorter length, captions in capitals (`--caps`) or a crop on the member. The house style every video holds is
+`studio/playbooks/video.md`; the `producer` skill holds the bar.
+
+## 0. The brief
+
+Run the `producer` skill's step 1 first: `<piece>/brief.md` with the idea, the hook line, the payoff line, the cover
+line and its key words, and the sound. The cut below follows it.
 
 ## 1. Pick the stretch
 
@@ -49,17 +55,38 @@ late: move `--end`. Then look at `sheet.jpg`: is the speaker in shot, are the ca
 is the hook box readable? Captions are the speaker's words: fix only transcription errors (edit `captions.ass`, then
 re-run with the same times), never the wording.
 
+Sound: each voice is levelled (a quiet guest comes up, a loud host comes down) and the reel is set to about -14 LUFS,
+true peak -1.5 dB, in a second loudness pass; `reel.json` records it under `sound`. `--no-level` keeps the sound as
+recorded, `--lufs` changes the target. A cough or throat clear inside the stretch: move `--start`/`--end`, or let a
+pause longer than `--tighten` take it out.
+
 `--caps` sets the captions in capitals. `--no-captions` skips them (no whisper.cpp needed). `--words <file>` uses
 word times you already have (episode seconds).
 
 ## 4. The cover and the caption
 
-- Cover: the `cover` skill (a still from the first seconds:
-  `node "$S/frame.mjs" <piece>/reel.mp4 0:01 <piece>/still.jpg`).
+- Cover: the `cover` skill with the brief's cover line, over a still from the source video at the hook, where the
+  speaker's face is clear (`node "$S/frame.mjs" <video> <mm:ss> <piece>/still.jpg`; not from `reel.mp4`, which has the
+  captions burned in). Then put it on screen for the first half second,
+  cutting hard into the hook:
+
+  ```bash
+  node "$S/coverflash.mjs" <piece>/reel.mp4 <piece>/cover.png
+  ```
+
+  It keeps the reel without the cover as `reel-body.mp4`, so a new cover can be put on again. A re-cut with `reel.mjs`
+  needs `coverflash.mjs` again.
 - Caption: the `captions` skill, written from `words.json` (what's said in the cut).
+
+## 5. QC before anyone sees it
+
+Run the `producer` skill's step 2 on `reel.mp4` (`qc.py`, the contact sheets, a look at every frame). Fix any FAIL
+and make it again; never show a known flaw.
 
 ## What this doesn't do
 
 No graphics animated on screen, no b-roll, no speaker cut-outs, no music, no multi-camera switching inside one reel.
-Those need a video editor or an animation engine; the member can take `reel.mp4` into their own editor (CapCut,
-Descript, Premiere) for that.
+Those need a video editor or an animation engine; the member can take `reel.mp4` (or `reel-body.mp4`, without the
+cover) into their own editor (CapCut, Descript, Premiere) for that. The brief's B-roll list and `playbooks/video.md`
+go with it: pictures held 2.5 to 3 s with a move that lands on the subject, in and out on a wipe in the board colour,
+the captions on one line. Run the producer's QC on what comes back.

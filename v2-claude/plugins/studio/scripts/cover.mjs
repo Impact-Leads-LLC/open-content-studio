@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // A cover for a reel, TikTok, Short or story: 1080x1920, the cover line set large with one accent, every word inside the
-// 3:4 window a profile grid shows (y 240 to 1680), over a still from the video, a picture, or the plain brand board.
+// centre a 4:5 or 1:1 profile grid keeps (y 420 to 1500), over a still from the video, a picture, or the plain brand board.
 //
 //   node cover.mjs <cover.json> [--out cover.png] [--studio dir]
 //   cover.json: { "line": "Your invoice is / the cash plan", "accent": "cash plan",
@@ -43,17 +43,17 @@ ${fontCss(b)}
 html, body { width: 1080px; height: 1920px; overflow: hidden; }
 body { ${bg} position: relative; -webkit-font-smoothing: antialiased; }
 .fade { position: absolute; left: 0; right: 0; ${pos === "top" ? "top: 0; height: 1150px; background: linear-gradient(rgba(0,0,0,.78), rgba(0,0,0,.55) 55%, rgba(0,0,0,0));" : "bottom: 0; height: 1150px; background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,.55) 45%, rgba(0,0,0,.82));"} }
-.hook { position: absolute; left: 80px; right: 80px; ${pos === "top" ? "top: 300px;" : "bottom: 300px;"} font-family: '${b.fonts.head.family}', Arial, sans-serif; font-weight: 800; font-size: 128px; line-height: 1.02; letter-spacing: -.02em; color: #fff; }
+.hook { position: absolute; left: 80px; right: 80px; ${pos === "top" ? "top: 440px;" : "bottom: 440px;"} font-family: '${b.fonts.head.family}', Arial, sans-serif; font-weight: 800; font-size: 128px; line-height: 1.02; letter-spacing: -.02em; color: #fff; }
 .hook.t-slab { background: ${C.ink}; padding: 40px 44px; border-radius: 6px; left: 70px; right: 70px; }
-.hook.t-board { ${pos === "top" ? "top: 360px;" : "bottom: 360px;"} }
+.hook.t-board { ${pos === "top" ? "top: 460px;" : "bottom: 460px;"} }
 .ln { margin-bottom: 6px; }
 .follow { margin-top: 34px; font-family: '${b.fonts.body.family}', Arial, sans-serif; font-weight: 500; font-size: 40px; letter-spacing: 0; color: ${treatment === "board" ? C.mist : "#fff"}; }
 </style></head><body>${fade}${block}
 <script>
-// keep every word inside the 3:4 window a profile grid shows (y 240 to 1680): step the type down until it fits
+// keep every word inside the centre a 4:5 or 1:1 profile grid keeps (y 420 to 1500): step the type down until it fits
 document.fonts.ready.then(function () {
   var el = document.getElementById('hook'), sizes = [118, 108, 98, 88, 80], i = 0;
-  var bad = function () { var r = el.getBoundingClientRect(); return r.top < 240 || r.bottom > 1680 || el.scrollWidth > el.clientWidth + 1; };
+  var bad = function () { var r = el.getBoundingClientRect(); return r.top < 420 || r.bottom > 1500 || el.scrollWidth > el.clientWidth + 1; };
   while (bad() && i < sizes.length) { el.style.fontSize = sizes[i++] + 'px'; }
   document.body.setAttribute('data-overflow', bad() ? '1' : '0');
 });

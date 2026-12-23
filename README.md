@@ -26,7 +26,7 @@ for Cowork, and the setup guide.
 
 **Content on day one:** install Version 2 and say **"quick start"**. Five questions, then one topic you teach becomes
 a carousel, two posts with their graphics and five hooks, each reviewed, in about 20 minutes. No accounts needed
-beyond Claude. The craft it follows (content strategy, design, hooks, posts, carousels, reels) ships as playbooks you
+beyond Claude. The craft it follows (content strategy, design, hooks, posts, carousels, reels, video) ships as playbooks you
 can change.
 
 ## Yours, start to finish

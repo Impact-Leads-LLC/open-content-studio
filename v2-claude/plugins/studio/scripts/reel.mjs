@@ -10,6 +10,9 @@
 //       [--tighten 0.7]             pauses longer than this many seconds are cut down to about 0.2 s (0 = keep them)
 //       [--hook "Your invoice is / the cash plan" --accent "cash plan" --hook-seconds 3]
 //       [--caps] [--no-captions] [--lang en] [--studio <studio-dir>]
+//       [--no-level]                keep the sound as recorded (by default each voice is levelled and the reel is set to
+//                                   about -14 LUFS, true peak -1.5 dB, the house style in playbooks/video.md)
+//       [--lufs -14]                the loudness target
 //
 // Writes <piece-dir>/reel.mp4, thumb.jpg, sheet.jpg (a frame every 3 seconds, for the review), captions.ass, words.json
 // and reel.json, and prints the first and last words so you can check it starts on the hook and ends where the point
@@ -172,13 +175,34 @@ timeline.forEach((s, i) => {
   parts.push(`[0:v]trim=start=${s.in.toFixed(3)}:end=${s.out.toFixed(3)},setpts=PTS-STARTPTS[v${i}]`);
   parts.push(`[0:a]atrim=start=${s.in.toFixed(3)}:end=${s.out.toFixed(3)},asetpts=PTS-STARTPTS,afade=t=in:d=0.012,afade=t=out:st=${Math.max(0, d - 0.012).toFixed(3)}:d=0.012[a${i}]`);
 });
-parts.push(`${timeline.map((_, i) => `[v${i}][a${i}]`).join("")}concat=n=${timeline.length}:v=1:a=1[vc][ac]`);
+parts.push(`${timeline.map((_, i) => `[v${i}][a${i}]`).join("")}concat=n=${timeline.length}:v=1:a=1[vc][ac0]`);
+// level the voices: a quiet speaker comes up, a loud one comes down, before the loudness pass below
+const level = !o["no-level"];
+parts.push(level ? `[ac0]highpass=f=70,dynaudnorm=f=400:g=15:p=0.85:m=12:s=0,alimiter=limit=0.89,aresample=48000[ac]` : `[ac0]anull[ac]`);
 const burn = events.length ? `,subtitles=captions.ass:fontsdir=work/fonts` : "";
 parts.push(`[vc]fps=${FPS},${shape},format=yuv420p${burn}[vo]`);
 const mp4 = path.join(out, "reel.mp4");
+fs.rmSync(path.join(out, "reel-body.mp4"), { force: true }); // a new cut: coverflash.mjs builds its cover onto this one
 console.log(`cutting ${clock(a + lo)} to ${clock(a + hi)} of ${path.basename(src)} (${layout}, ${timeline.length} part${timeline.length > 1 ? "s" : ""}, ${total.toFixed(1)} s)...`);
 run(F, ["-v", "error", "-y", "-ss", a.toFixed(3), "-t", clipDur.toFixed(3), "-i", src, "-filter_complex", parts.join(";"), "-map", "[vo]", "-map", "[ac]",
   "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-r", String(FPS), "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-movflags", "+faststart", "reel.mp4"], { cwd: out });
+
+// ---- 4b. loudness: two passes of loudnorm, the picture copied untouched ---------------------------------------------
+const lufs = Number(o.lufs ?? -14);
+let loud = null;
+if (level) {
+  const m = run(F, ["-hide_banner", "-nostats", "-i", mp4, "-af", `loudnorm=I=${lufs}:TP=-1.5:LRA=11:print_format=json`, "-f", "null", "-"], { allowFail: true });
+  const t = m.stderr || "";
+  try {
+    const j = JSON.parse(t.slice(t.lastIndexOf("{"), t.lastIndexOf("}") + 1));
+    const tmp = path.join(work, "loud.mp4");
+    run(F, ["-v", "error", "-y", "-i", mp4, "-map", "0:v", "-map", "0:a", "-c:v", "copy", "-af",
+      `loudnorm=I=${lufs}:TP=-1.5:LRA=11:measured_I=${j.input_i}:measured_TP=${j.input_tp}:measured_LRA=${j.input_lra}:measured_thresh=${j.input_thresh}:offset=${j.target_offset}:linear=true,aresample=48000`,
+      "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", tmp]);
+    fs.renameSync(tmp, mp4);
+    loud = { target: lufs, measured_before: Number(j.input_i) };
+  } catch (e) { console.log(`note: the loudness pass didn't run (${String(e.message || e).split("\n")[0]}); the voices are levelled but the reel is not set to ${lufs} LUFS.`); }
+}
 
 // ---- 5. previews for the review -------------------------------------------------------------------------------------
 const got = probe(mp4);
@@ -189,7 +213,7 @@ writeJSON(path.join(out, "words.json"), { total, words: cutWords });
 writeJSON(path.join(out, "reel.json"), {
   src, asked: { start: clock(start, true), end: clock(end, true) }, cut: { from: clock(a + lo, true), to: clock(a + hi, true) }, layout, focus: layout === "crop" ? Number(o.focus ?? 0.5) : null,
   tighten, parts: timeline.map((s) => ({ from: clock(a + s.in, true), to: clock(a + s.out, true), at: Math.round(s.at * 100) / 100 })), duration: Math.round(got.duration * 100) / 100,
-  hook: o.hook ?? null, captions: events.length ? capName : null, made: new Date().toISOString(),
+  hook: o.hook ?? null, captions: events.length ? capName : null, sound: level ? { levelled: true, loudness: loud } : { levelled: false }, made: new Date().toISOString(),
 });
 const say = (ws) => ws.map((w) => w.text).join(" ");
 console.log(`reel: ${mp4} (${got.width}x${got.height}, ${got.duration.toFixed(1)} s)`);
