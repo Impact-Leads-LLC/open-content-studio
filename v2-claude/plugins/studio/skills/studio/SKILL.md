@@ -22,9 +22,10 @@ Every script prints what it did; read its output before moving on. **The studio 
 3. Read the brand, whole, every run: `brand/brief.md`, `brand/voice.md`, `brand/coach.md`, `brand/banned.md`,
    `brand/settings.json`, `brand/rhythm.json`, and `library/index.md`. If `settings.library.connector` names a
    connector and its tools are in this session, it's a second place to search. Then the member's playbooks in
-   `studio/playbooks/` (the craft: content strategy, design, hooks, posts, carousels, reels). A studio set up before
-   playbooks existed has none: copy the plugin's `templates/playbooks/` into `studio/playbooks/` and say so in one
-   line.
+   `studio/playbooks/` (the craft: content strategy, design, hooks, posts, carousels, reels, video). A studio set up
+   before playbooks existed has none: copy the plugin's `templates/playbooks/` into `studio/playbooks/` and say so in
+   one line. A playbook the plugin added later (`video.md`, 2.3.0) is copied in the same way, never over a file that's
+   already there.
 4. `node "$S/pieces.mjs" recent studio --days 60`: what went out lately, so nothing repeats an angle.
 
 ## Step 1: intake
@@ -77,7 +78,7 @@ hook, angle, outline, library files, cta) and its excerpt of the transcript, the
 |---|---|---|
 | Text post | `posts`, then `post-card` | `post.md`, `card.json` |
 | Carousel | `carousel` | `plan.json`, then `caption.md` from the finished slides (`captions`) |
-| Reel | `reel`, `captions`, `cover`, with `hooks` for the cover line | `caption.md`, `cover.json` |
+| Reel | `producer` (brief, then QC), `reel`, `captions`, `cover`, with `hooks` for the cover line | `brief.md`, `caption.md`, `cover.json`, `qc/` |
 
 - Build out from the library. The moment is the spark; the member's teaching on that insight (the library files the
   piece names, or a `library.mjs search` on its insight) gives the steps, scripts, frameworks and results. A private
@@ -101,8 +102,10 @@ hook, angle, outline, library files, cta) and its excerpt of the transcript, the
 - Reels: `node "$S/reel.mjs" --src <video> --start <mm:ss> --end <mm:ss> --out <piece> [--layout crop --focus 0.3]
   --hook "<cover line>" --accent "<accent>"`. Check its `starts:` and `ends:` lines: it must open on the hook sentence
   and end where the point lands; adjust the times and run again if not. Then the cover: write `cover.json` and run
-  `node "$S/cover.mjs" <piece>/cover.json` (a still from the reel's first seconds works:
-  `frame.mjs <piece>/reel.mp4 0:01 <piece>/still.jpg`).
+  `node "$S/cover.mjs" <piece>/cover.json` (a still from the source video at the hook, not from `reel.mp4`, which has
+  captions burned in: `frame.mjs <video> <mm:ss> <piece>/still.jpg`), then `node "$S/coverflash.mjs" <piece>/reel.mp4
+  <piece>/cover.png` so the reel opens on it for half a second. Then the `producer` skill's QC on `reel.mp4`: a FAIL
+  is fixed before the review.
 - Look at what you built (the contact sheet, the card, the reel's `sheet.jpg`) before the review. Fix what's broken.
 
 ## Step 6: review

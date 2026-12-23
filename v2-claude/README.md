@@ -54,7 +54,7 @@ Updating: `/plugin marketplace update open-content-studio` (Code tab), or upload
 
 `studio/playbooks/` holds the craft the studio follows, in plain words: content strategy (the five awareness levels and
 what each piece asks for), design (your colours, type, the one-accent rule, pictures, and what makes graphics look
-AI-made), hooks, posts, carousels and reels. Change any of them, or tell Claude ("six reading slides at most",
+AI-made), hooks, posts, carousels, reels and video (the house style the producer checks every reel against). Change any of them, or tell Claude ("six reading slides at most",
 "captions in capitals"). Your copies win over the plugin's defaults, and updates never touch them. Say **"show me my
 look"** to see your post card in both looks after a change.
 

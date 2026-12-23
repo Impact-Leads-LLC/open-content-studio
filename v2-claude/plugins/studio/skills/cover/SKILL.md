@@ -1,6 +1,6 @@
 ---
 name: cover
-description: "Makes reel, TikTok, Short and story covers at 1080x1920: the cover line set large with one accent, every word inside the 3:4 window a profile grid shows, over a still from the video (with a dark fade or a label), or on the plain brand colour. Use for: reel cover, cover for this video, thumbnail for this reel, story cover."
+description: "Makes reel, TikTok, Short and story covers at 1080x1920: the cover line set large with one accent, every word inside the centre a 4:5 or 1:1 profile grid keeps, over a still from the video (with a dark fade or a label), or on the plain brand colour. Use for: reel cover, cover for this video, thumbnail for this reel, story cover."
 ---
 
 # Covers
@@ -41,6 +41,9 @@ cash flow fixes") says what following gets them.
 node "$S/cover.mjs" <piece>/cover.json
 ```
 
-Writes `cover.png` (1080x1920). Every word stays between y 240 and 1680, the part a 3:4 profile grid shows. `OVER:`
+Writes `cover.png` (1080x1920). Every word stays between y 420 and 1500, the centre that both the 4:5 and the 1:1 grid crops keep. `OVER:`
 means it can't fit even at the smallest size: shorten the line or move the break. Look at it at thumbnail size: does
 it read, and is the face clear of the words? Rotate treatments across an episode so the grid doesn't repeat.
+
+On a reel the cover is also the first frame: `coverflash.mjs` puts it on screen for 0.5 s before the hook (the `reel`
+skill, step 4), so the grid and the opening show the same title.

@@ -11,6 +11,7 @@ The craft the studio follows, written down so you can change it. These files are
 | `posts.md` | The kinds of text post and when each one is used |
 | `carousels.md` | How a carousel tells one idea, slide by slide |
 | `reels.md` | Which moments make reels, how they're cut, and their covers |
+| `video.md` | The house style every reel, short and episode holds: cover, hook, one caption line, B-roll, transitions, sound, and the producer's QC |
 
 ## What wins when two files disagree
 

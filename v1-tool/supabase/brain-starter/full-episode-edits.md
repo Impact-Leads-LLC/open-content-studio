@@ -85,9 +85,27 @@ Everyone on screen who isn't the host gets introduced the first time they're on 
 - The accent colour is an accent only (numbers, chapter numbers, the booking button), never a background.
 - The speaker's face is never covered.
 
+## Shots and cuts
+
+- No shot under 2 seconds anywhere: the body, a sound bite in the opening, between two graphics.
+- The camera moves only for sustained speech: a new speaker holds the floor 1.2 seconds first. Silence, breaths,
+  "mm-hmm", laughs and crosstalk belong to whoever had the floor. A mic 10 dB under the other is bleed, not speech.
+- Both people side by side only for 3 seconds or more of talking over each other, or a planned 4-second cutaway at a
+  real pause in a long answer, never within 5 seconds of a graphic.
+- Cut a speaker change inside the pause, up to 0.3 seconds before the first word. No cut within 2 seconds of a
+  graphic going in or out.
+- A speaker change is a 4-frame soft cut; to or from the side-by-side shot, an 8-frame dissolve. Never a long dissolve
+  inside the conversation. Graphics move in 0.7 seconds, eased; photos fade in 0.35 seconds.
+
 ## Captions
 
 - Word by word as each word is said, low in the frame.
+- Every word placed once per page, where it stays: nothing scales inside a line, a word fades in. Two balanced lines
+  at most per page, the breaks picked by the code.
+- A key word's box has its full width reserved, with a gap each side, so it never covers a neighbour. Any pop is 110 %
+  at most, around the word's own centre.
+- Every page inside an 8 % margin each side. Two pages never show at once. Each stays at least 1.2 seconds and 0.6
+  seconds after its last word.
 - 15 to 40 key words in a box: the word a line turns on (a number, a name, the punchline). At most one per sentence.
 - Numbers turn to the accent colour on their own.
 - Fix names, brands and numbers the speech-to-text got wrong.
@@ -101,8 +119,19 @@ Everyone on screen who isn't the host gets introduced the first time they're on 
 
 ## Sound
 
-- Both voices levelled to each other, gently compressed and limited, then set to -14 LUFS for YouTube.
-- A soft whoosh at each join in the opening and under each chapter card.
+- Both voices levelled to each other, gently compressed and limited, then set to -14 LUFS for YouTube (-16 for the
+  podcast feed).
+- Never cut a word. A noise on the listener's mic while the other talks is muted on that mic only. A cough inside a
+  speaker's own turn, in a pause of 0.4 seconds or more, is cut out with a short fade and hidden by the next camera
+  change. Laughs and "mm-hmm" stay.
+- A soft swell at each join in the opening and under each chapter card. Nothing with a hard start or low end: it reads
+  as a cough.
+
+## B-roll
+
+- Only the literal thing being said, on the word that names it. No scrolling through websites: a site appears only
+  when that page is the subject, as a held, framed still.
+- The guest's real photos, with a slow 3 % push toward the subject. Nothing that repeats what's already on screen.
 
 ## Truth
 

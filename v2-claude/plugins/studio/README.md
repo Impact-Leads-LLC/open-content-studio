@@ -19,7 +19,8 @@ requirements and installing.
 | `captions` | The caption for a reel or carousel, one for every network, with per-network last paragraphs. |
 | `carousel` | Story carousels, 10 slides at most, rendered to 1080x1350 PNGs. |
 | `post-card` | The graphic that goes out with a text post. |
-| `reel` | A reel cut from the video with ffmpeg, captions burned in. |
+| `reel` | A reel cut from the video with ffmpeg: voices levelled, captions on one line, the cover for the first half second. |
+| `producer` | The brief before any video edit and the QC after it (`qc.py`: cover, flash cuts, loudness, dead air, coughs, contact sheets), held to the member's `playbooks/video.md`. |
 | `cover` | Reel, Short and story covers at 1080x1920. |
 | `humanizer` | The writing gate: the AI-tells loop, then the member's own voice and bans. |
 | `coach-review` | The member's coach reviews each piece against `brand/coach.md`. |
@@ -29,7 +30,7 @@ requirements and installing.
 
 The craft every skill follows, in plain words the member can change: content strategy (the five awareness levels and
 the next step for each), design (colours, type, the accent rule, pictures, what makes graphics look AI-made), hooks,
-posts, carousels and reels. The member's copies win over the skills, and plugin updates never touch them.
+posts, carousels, reels and video. The member's copies win over the skills, and plugin updates never touch them.
 
 ## Scripts (`scripts/`, Node 20+, no npm packages)
 
@@ -46,6 +47,7 @@ posts, carousels and reels. The member's copies win over the skills, and plugin 
 | `card.mjs` | The post card from `card.json`. |
 | `cover.mjs` | A 1080x1920 cover from `cover.json`. |
 | `reel.mjs` | A reel from a video, a start and an end. |
+| `coverflash.mjs` | Puts the cover on screen for the reel's first half second, then cuts into the hook. |
 | `frame.mjs` | One still from a video. |
 | `picture.mjs` | Optional: a generated cover picture on fal (objects and places only). |
 | `render.mjs` | Any folder of HTML slides to PNGs and a contact sheet. |

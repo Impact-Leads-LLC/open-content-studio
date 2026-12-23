@@ -29,6 +29,9 @@ add("A headless browser (Chrome, Edge or Chromium)", !!c, c ? c.path : "not foun
 const w = whisperCli(), m = findModel(null, "en");
 add("whisper.cpp (only to transcribe here)", !!w, w ?? "not found", mac ? "brew install whisper-cpp" : win ? "download whisper-bin-x64.zip from github.com/ggml-org/whisper.cpp/releases and put whisper-cli.exe on the PATH" : "build whisper.cpp from github.com/ggml-org/whisper.cpp", false);
 add("a whisper model", !!m, m ?? "not found", `mkdir -p ~/.cache/whisper && curl -L -o ~/.cache/whisper/ggml-small.en.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small.en.bin`, false);
+let pil = false;
+try { pil = run(win ? "python" : "python3", ["-c", "import PIL"], { allowFail: true }).status === 0; } catch {}
+add("Python 3 with Pillow (only for the producer's video QC)", pil, pil ? "yes" : "not found", `${win ? "python" : "python3"} -m pip install pillow`, false);
 add("fal key in this shell (only for generated cover pictures)", !!process.env.FAL_KEY, process.env.FAL_KEY ? "set" : "not set", "optional: see picture.mjs for how to keep it in the Keychain", false);
 
 const studio = findStudio(o.studio ?? process.cwd(), o.studio);

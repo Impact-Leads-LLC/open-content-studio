@@ -105,7 +105,7 @@ studio/
     rhythm.json     time zone, posting times, how many of each format a day, which days, reserved slots
     settings.json   identity, the next step, lead magnets, formats, networks, main network, scheduler, mix,
                     checkpoint, transcription, library connector, generated pictures, tools, budget, clearing rule
-  playbooks/        the craft, theirs to change: content strategy, design, hooks, posts, carousels, reels
+  playbooks/        the craft, theirs to change: content strategy, design, hooks, posts, carousels, reels, video
   library/          their material as markdown, plus index.md
   assets/           logo, headshot, photos, their own fonts
   episodes/         one dated folder per episode (the studio skill makes these)
