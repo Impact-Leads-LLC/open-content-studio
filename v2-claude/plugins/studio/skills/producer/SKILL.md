@@ -28,8 +28,11 @@ Write `<piece>/brief.md` (half a page) before the cut, and read it back against 
 3. **The hook line**: the first words heard, from the transcript, and why they stop a scroll. No warm-up, no
    interviewer question.
 4. **The payoff line**: the line it lands on. Nothing covers it (no B-roll, no box).
-5. **The cover**: the line (2 to 8 words, from the `hooks` skill), its 1 to 3 key words for the accent chip, photo or
-   type, and which frame.
+5. **The cover**: the line (2 to 8 words, from the `hooks` skill, written as the payoff a stranger wants, never a
+   phrase lifted from the clip: see `studio/playbooks/hooks.md`, Cover lines), its 1 to 3 key words for the accent
+   chip, photo or type, and which photo: `node "$S/photos.mjs" pick <studio>` (none used in the last 90 days), then
+   `photos.mjs use <studio> <photo> --piece <id>`. A photo without the member (a place, a desk, a sign) counts; the
+   words go on its empty space. The same promise goes on screen as big words for the first 2 to 3 s.
 6. **B-roll list**: each picture with the word that triggers it, its time, the real file it shows and why it is the
    literal thing. Look in the episode's `broll/` folder and the member's library first. Zero is a fine answer; filler
    is not. (The studio's own `reel.mjs` adds no B-roll: the list goes to whoever finishes the reel in an editor.)
@@ -66,7 +69,9 @@ Then look at every frame yourself:
 - captions that jump height, cover each other or run off the frame;
 - a B-roll picture that isn't the thing said, held under 2.5 s, not moving, soft, or cropping a face in half;
 - a box or word touching an edge, two things fighting for attention;
-- the cover: the right line, the key words on the accent chip, the face clear, a guest credited.
+- the cover: the right line, the key words on the accent chip, the face clear, a guest credited. The line is a hook,
+  not a quote from the clip; `photos.mjs check` passes (not on another piece in the last 90 days);
+- a box or card touching the speaker: boxes own the top half, the speaker the bottom half, never on top of each other;
 
 A FAIL or a flaw you can see is fixed and the piece made again, or it isn't shown. Never show a known defect with a
 caveat. A WARN is read and either fixed or explained in one line. Then the first look goes to the member with the QC
