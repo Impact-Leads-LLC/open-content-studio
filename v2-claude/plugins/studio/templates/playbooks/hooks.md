@@ -37,9 +37,21 @@ Every set uses five different ways in, so you get real choices instead of five r
 
 ## Cover lines
 
-The words on reel and carousel covers. A stranger scrolling your grid, with no sound and no caption, should know what
-they'll learn. 3 to 8 words, one phrase or one short sentence, never two fragments in a row. Sentence case, no full
-stop, no hashtags, no emoji. One accent: the most loaded word or number.
+The words on reel and carousel covers, and the big words on screen for a reel's first 2 to 3 seconds. A stranger
+scrolling your grid, with no sound and no caption, should know what they'll learn. 3 to 8 words, one phrase or one
+short sentence, never two fragments in a row. Sentence case, no full stop, no hashtags, no emoji. One accent: the most
+loaded word or number.
+
+**A cover line is written, never lifted.** Spoken first lines often come straight from the source; cover lines don't.
+Taking a phrase out of the clip and putting it on the front gives you a takeaway, not a reason to watch. Before
+writing one, answer: who is this for, what will they learn, what's the mistake, what don't they know yet? Then name
+that payoff. Write three, read each one as a stranger at thumbnail size, keep the best.
+
+- Fails (a phrase from inside the clip): "Talk about it as an evolution", "A video message for every single person",
+  "It doesn't feel like an ROI based investment".
+- Works (the payoff): "Sell your offer for what it is today", "My phone video trick for new signups", "Don't buy
+  email automation before revenue".
+- Facts and numbers on a cover still come only from the source. The line promises only what the piece pays off.
 
 ## Your changes
 <!-- Rules here beat everything above. For example: openers you love or never want, lines that are yours. -->

@@ -20,9 +20,12 @@ cash flow fixes") says what following gets them.
 
 ## The picture and the treatment
 
-- A still from the reel or the episode: `node "$S/frame.mjs" <video> <mm:ss> <piece>/still.jpg`. Pick a frame where
-  the member's face is clear and expressive, mid-gesture beats mid-blink. Only the member, or a guest who was on the
-  episode; never anyone else.
+- A real photo first, from `studio/photos`: `node "$S/photos.mjs" pick <studio>` lists the ones not used on any piece
+  in the last 90 days. Record the one you take with `photos.mjs use <studio> <photo> --piece <id>`. It need not show
+  the member: a place, a desk, the tools of the trade or a sign works when it fits the line (words on the empty space).
+  A paused video frame rarely catches a good moment, so a still from the reel or the episode
+  (`node "$S/frame.mjs" <video> <mm:ss> <piece>/still.jpg`) is the fallback: face clear and expressive, never
+  mid-blink or mid-word. Only the member, or a guest who was on the episode; never anyone else.
 - `fade`: the words over the photo with a dark fade behind them. Put the words where the face isn't
   (`"position": "top"` or `"bottom"`).
 - `slab`: the words on a dark label over the photo. Good for a busy frame.

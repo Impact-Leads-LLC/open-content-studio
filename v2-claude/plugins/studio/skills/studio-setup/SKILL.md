@@ -66,8 +66,11 @@ Ask for as much as they'll give. Every carousel and post is built out from it, s
     `story`, `notes`. A guest spot on someone else's show is `podcast-guest` (stage `guest`): later runs use it for
     stories and voice, never as the teaching itself. Anything the member marks private is `--private`: for
     understanding only, never quoted.
-- **Photos and logos.** Into `studio/assets/` (logo, a headshot for the outro and the post card, a few photos). Only
-  photos of the member or that the member owns. No one else's face goes in without their say-so.
+- **Photos and logos.** Into `studio/assets/` (logo, a headshot for the outro and the post card). Cover photos go in
+  `studio/photos/`, as many as the member will give: covers rotate so no photo fronts two pieces inside 90 days
+  (`photos.mjs`), so a weekly reel plus carousels need 30 or more. Photos without the member count: their place of
+  work, desk, tools, signs, travel. Only photos of the member or that the member owns. No one else's face goes in
+  without their say-so.
 - Fill each file's `summary:` line in one sentence and its `tags:`, then run `node "$S/library.mjs" index studio`.
 
 The library header (every file):
@@ -107,7 +110,8 @@ studio/
                     checkpoint, transcription, library connector, generated pictures, tools, budget, clearing rule
   playbooks/        the craft, theirs to change: content strategy, design, hooks, posts, carousels, reels, video
   library/          their material as markdown, plus index.md
-  assets/           logo, headshot, photos, their own fonts
+  assets/           logo, headshot, their own fonts
+  photos/           cover photos, plus used.json (which piece each one fronted, for the 90-day rotation)
   episodes/         one dated folder per episode (the studio skill makes these)
 ```
 
